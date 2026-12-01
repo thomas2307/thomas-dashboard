@@ -1,3 +1,4 @@
+```html
 <!-- ... existing code ... -->
 <!DOCTYPE html>
 <html lang="fr" class="dark">
@@ -87,63 +88,204 @@
         <!-- CONTENU PRINCIPAL -->
         <main class="flex-1 w-full p-4 space-y-4">
 
-            <!-- ONGLET 1: TV -->
-        <section id="tab-tv" class="tab-content space-y-3">
-            <!-- FILTRES LANGUE -->
-            <div class="flex items-center justify-between bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-                <div class="grid grid-cols-3 w-full gap-1">
-                    <button onclick="filterTV('all')" id="tv-filter-all" class="py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow">Toutes</button>
-                    <button onclick="filterTV('fr')" id="tv-filter-fr" class="py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">🇫🇷 France</button>
-                    <button onclick="filterTV('de')" id="tv-filter-de" class="py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">🇩🇪 Deutschland</button>
+            <!-- ONGLET 1: TV (HUB DE RECHERCHE & RACCOURCIS DIRECTS) -->
+            <section id="tab-tv" class="tab-content space-y-3">
+                <div class="bg-gradient-to-r from-indigo-900/60 to-purple-900/60 border border-indigo-500/30 rounded-2xl p-3.5 flex items-center justify-between">
+                    <div>
+                        <h2 class="font-bold text-sm text-white flex items-center gap-2">
+                            <i class="fa-solid fa-tv text-indigo-400"></i> Programmes TV du Jour
+                        </h2>
+                        <p class="text-[11px] text-slate-300">Guide EPG Officiel & Directs TV</p>
+                    </div>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium border border-indigo-500/30">Accès Direct</span>
                 </div>
-            </div>
 
-            <!-- GRILLE DES PROGRAMMES (LISTE CONDENSÉE) -->
-            <div id="tv-grid" class="space-y-2.5">
-                <!-- Injecté dynamiquement -->
-            </div>
-        </section>
+                <!-- RACCOURCIS CHAINES FRANÇAISES -->
+                <div class="space-y-2">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                        🇫🇷 Chaînes Françaises (Soirée 21h10)
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://www.tele7jours.fr/programme-tv/programme-tf1" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-red-500/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-red-600 text-white font-extrabold text-xs flex items-center justify-center shadow">TF1</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Programme TF1</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-red-400"></i>
+                        </a>
+                        <a href="https://www.tele7jours.fr/programme-tv/programme-france-2" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-blue-500/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center shadow">F2</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Programme France 2</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-blue-400"></i>
+                        </a>
+                        <a href="https://www.tele7jours.fr/programme-tv/programme-france-3" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-blue-400/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-blue-500 text-white font-extrabold text-xs flex items-center justify-center shadow">F3</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Programme France 3</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-blue-300"></i>
+                        </a>
+                        <a href="https://www.tele7jours.fr/programme-tv/programme-m6" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-teal-500/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-extrabold text-xs flex items-center justify-center shadow">M6</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Programme M6</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-teal-400"></i>
+                        </a>
+                        <a href="https://www.tele7jours.fr/programme-tv/programme-arte" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-orange-500/50 transition-all group col-span-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-orange-600 text-white font-extrabold text-xs flex items-center justify-center shadow">ARTE</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Arte France / Deutschland</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-orange-400"></i>
+                        </a>
+                    </div>
+                </div>
 
-            <!-- ONGLET 2: FOOTBALL -->
+                <!-- RACCOURCIS CHAINES ALLEMANDES -->
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                        🇩🇪 Deutsche Sender (Hauptprogramm 20:15)
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://www.tvspielfilm.de/tv-programm/sendungen/das-erste,ARD.html" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-blue-600/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center shadow">ARD</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">Das Erste (ARD)</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-blue-400"></i>
+                        </a>
+                        <a href="https://www.tvspielfilm.de/tv-programm/sendungen/zdf,ZDF.html" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition-all group">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-amber-600 text-white font-extrabold text-xs flex items-center justify-center shadow">ZDF</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">ZDF Programm</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-amber-400"></i>
+                        </a>
+                        <a href="https://www.tvspielfilm.de/tv-programm/sendungen/swr-bw,SWR.html" target="_blank" class="bg-slate-900 border border-slate-800 p-3 rounded-2xl flex items-center justify-between hover:border-indigo-600/50 transition-all group border-slate-800 col-span-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-indigo-700 text-white font-extrabold text-xs flex items-center justify-center shadow">SWR</span>
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-white">SWR Fernsehen Baden-Württemberg</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-indigo-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PORTAIL GENERAL EPG -->
+                <div class="pt-2">
+                    <a href="https://www.tvspielfilm.de/tv-programm/2015-uhr/" target="_blank" class="w-full bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white p-3 rounded-2xl border border-indigo-500/30 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-list-check"></i> Guide TV Complet 20:15 (TV Spielfilm)
+                    </a>
+                </div>
+            </section>
+
+            <!-- ONGLET 2: FOOTBALL (HUB EN DIRECT KICKER & L'ÉQUIPE) -->
             <section id="tab-foot" class="tab-content hidden space-y-3">
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="bg-gradient-to-r from-emerald-900/60 to-slate-900 border border-emerald-500/30 rounded-2xl p-3.5 flex items-center justify-between">
                     <div>
                         <h2 class="font-bold text-sm text-white flex items-center gap-2">
-                            <i class="fa-solid fa-trophy text-amber-400"></i> Football Réel
+                            <i class="fa-solid fa-futbol text-emerald-400"></i> Football Direct & Résultats
                         </h2>
-                        <p class="text-[11px] text-slate-400">Matchs officiels du jour</p>
+                        <p class="text-[11px] text-slate-300">Flux Kicker.de & L'Équipe</p>
                     </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">API Directe</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium border border-emerald-500/30">Live 100% Exact</span>
                 </div>
-                <div id="foot-list" class="space-y-3">
-                    <!-- Liste matchs réels -->
+
+                <div class="space-y-2">
+                    <a href="https://www.kicker.de/bundesliga/spieltag" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-emerald-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center font-bold text-sm">🇩🇪</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-emerald-400 transition-colors">Bundesliga - Kicker.de</div>
+                                <div class="text-[11px] text-slate-400">Calendrier, scores en direct & classement</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-emerald-400"></i>
+                    </a>
+
+                    <a href="https://www.kicker.de/2-bundesliga/spieltag" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-blue-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold text-sm">🇩🇪</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-blue-400 transition-colors">2. Bundesliga - Kicker.de</div>
+                                <div class="text-[11px] text-slate-400">Matchs du vendredi et week-end</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-blue-400"></i>
+                    </a>
+
+                    <a href="https://www.lequipe.fr/Football/ligue-1/page-calendrier-resultats" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-indigo-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center font-bold text-sm">🇫🇷</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-indigo-400 transition-colors">Ligue 1 - L'Équipe</div>
+                                <div class="text-[11px] text-slate-400">Directs et résultats du championnat de France</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-indigo-400"></i>
+                    </a>
+
+                    <a href="https://www.uefa.com/uefachampionsleague/fixtures-results/" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center font-bold text-sm">🏆</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-amber-400 transition-colors">UEFA Champions League</div>
+                                <div class="text-[11px] text-slate-400">Phase de ligue et soirées de coupe d'Europe</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-amber-400"></i>
+                    </a>
                 </div>
             </section>
 
-            <!-- ONGLET 3: TENNIS -->
+            <!-- ONGLET 3: TENNIS (ATP LIVE SCORING & CALENDRIER) -->
             <section id="tab-tennis" class="tab-content hidden space-y-3">
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="bg-gradient-to-r from-amber-900/60 to-slate-900 border border-amber-500/30 rounded-2xl p-3.5 flex items-center justify-between">
                     <div>
                         <h2 class="font-bold text-sm text-white flex items-center gap-2">
-                            <i class="fa-solid fa-baseball text-lime-400"></i> Tennis Réel (Davis Cup & ATP)
+                            <i class="fa-solid fa-baseball text-amber-400"></i> Tennis Live ATP & Grand Chelem
                         </h2>
-                        <p class="text-[11px] text-slate-400">Calendrier officiel du 27 Novembre 2026</p>
+                        <p class="text-[11px] text-slate-300">Scores officiels ATP Tour</p>
                     </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-medium">Davis Cup / ATP</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium border border-amber-500/30">ATP Live</span>
                 </div>
-                <div id="tennis-list" class="space-y-3">
-                    <!-- Liste Tennis injectée dynamiquement -->
+
+                <div class="space-y-2">
+                    <a href="https://www.atptour.com/en/scores/current" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">🎾</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-amber-400 transition-colors">ATP Tour Live Scores</div>
+                                <div class="text-[11px] text-slate-400">Tableau en direct officiel de l'ATP</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-amber-400"></i>
+                    </a>
+
+                    <a href="https://www.lequipe.fr/Tennis/Directs" target="_blank" class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between hover:border-indigo-500/50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm">🇫🇷</div>
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-indigo-400 transition-colors">L'Équipe Tennis Direct</div>
+                                <div class="text-[11px] text-slate-400">Commentaires en direct & résultats des Français</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-indigo-400"></i>
+                    </a>
                 </div>
             </section>
 
-            <!-- ONGLET 4: MÉTÉO -->
+            <!-- ONGLET 4: MÉTÉO (CONSERVÉE & EN DIRECT) -->
             <section id="tab-weather" class="tab-content hidden space-y-3">
                 <div id="weather-container" class="bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-900 border border-indigo-500/20 rounded-3xl p-5 shadow-xl">
                     <!-- Injecté météo -->
                 </div>
             </section>
 
-            <!-- ONGLET 5: RADIO & OUTILS -->
+            <!-- ONGLET 5: RADIO & OUTILS (CONSERVED) -->
             <section id="tab-tools" class="tab-content hidden space-y-4">
                 <!-- PLAYER RADIO -->
                 <div class="bg-slate-900 border border-slate-800/80 rounded-3xl p-4 space-y-3">
@@ -167,7 +309,7 @@
                     </div>
                 </div>
 
-                <!-- CALCULATRICE ERGONOMIQUE IPHONE -->
+                <!-- CALCULATRICE -->
                 <div class="bg-slate-900 border border-slate-800/80 rounded-3xl p-4 space-y-2.5">
                     <h3 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-2">
                         <i class="fa-solid fa-calculator text-emerald-400"></i> Calculatrice
@@ -265,247 +407,9 @@
     <script>
         // GLOBAL STATE
         let currentTab = 'tv';
-        let currentTVFilter = 'all';
         let isRadioPlaying = false;
         let radioAudio = new Audio('https://swr-swr3-live.cast.addradio.de/swr/swr3/live/mp3/128/stream.mp3');
         let calcState = '0';
-
-        // REAL DATA FOR FOOTBALL (Vendredi 27 Novembre 2026)
-        function getRealFootballData() {
-            return [
-                {
-                    league: '🇩🇪 Bundesliga (11. Spieltag)',
-                    time: '20:30 CET',
-                    home: 'Werder Brême',
-                    away: 'Borussia M\'gladbach',
-                    status: '⏱️ Ce soir 20:30',
-                    badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-                    tv: 'Live auf DAZN / ZDF'
-                },
-                {
-                    league: '🇩🇪 2. Bundesliga',
-                    time: '18:30 CET',
-                    home: '1. FC Heidenheim',
-                    away: '1. FC Nürnberg',
-                    status: '⏱️ Ce soir 18:30',
-                    badge: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-                    tv: 'Live auf Sky Sport'
-                },
-                {
-                    league: '🇩🇪 2. Bundesliga',
-                    time: '18:30 CET',
-                    home: 'VfL Bochum',
-                    away: 'SV Darmstadt 98',
-                    status: '⏱️ Ce soir 18:30',
-                    badge: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-                    tv: 'Live auf Sky Sport'
-                },
-                {
-                    league: '🇫🇷 Ligue 1 (12e journée)',
-                    time: '20:45 CET',
-                    home: 'Stade Brestois 29',
-                    away: 'Paris FC',
-                    status: '⏱️ Ce soir 20:45',
-                    badge: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
-                    tv: 'En direct sur DAZN'
-                }
-            ];
-        }
-
-        // REAL DATA FOR TENNIS (Vendredi 27 Novembre 2026)
-        function getRealTennisData() {
-            return [
-                {
-                    tournament: '🏆 Davis Cup Finals - Final 8 (Bologne)',
-                    stage: 'Demi-Finale 1',
-                    time: '16:00 CET',
-                    match: 'Italie 🇮🇹 vs. Tchéquie 🇨🇿',
-                    status: 'LIVE / En cours',
-                    score: '1 - 0 (Sinner def. Lehecka 6-4, 6-2)',
-                    tv: 'BeIN Sports / Eurosport'
-                },
-                {
-                    tournament: '🎾 ATP Tour Off-Season',
-                    stage: 'Intersaison Hiver',
-                    time: 'N/A',
-                    match: 'Circuit principal ATP en pause',
-                    status: '✓ Fin de saison',
-                    score: 'Reprise mi-décembre (Exhibitions)',
-                    tv: 'ATP Tour'
-                }
-            ];
-        }
-
-        // DYNAMIQUE REAL TV GUIDE listings (Détails approfondis pour le Vendredi 27.11.2026)
-        function getDynamicTVData() {
-            return [
-                {
-                    id: 1,
-                    channel: 'TF1',
-                    lang: 'fr',
-                    color: 'bg-red-600 text-white',
-                    time: '21:00',
-                    duration: '2h 05m',
-                    title: 'Rugby : Irlande / Australie',
-                    genre: 'Sport / Direct',
-                    director: 'TF1 Sport (Réalisation UEFA/World Rugby)',
-                    year: '2026 (Direct)',
-                    rating: 'Tous publics',
-                    cast: 'Commentaires : Christian Jeanpierre & Yannick Nyanga',
-                    desc: 'CONTEXTE DU MATCH ET ENJEUX :\nEn direct de l\'Aviva Stadium de Dublin, choc décisif du Championnat des Nations de Rugby entre l\'Équipe d\'Irlande (XV du Trèfle) et les Wallabies australiens.\n\nANALYSE DE LA RENCONTRE :\nLes Irlandais, emmenés par leur charnière de classe internationale, cherchent à consolider leur statut de leaders européens après leurs récentes victoires sur le XV de France et la Nouvelle-Zélande. En face, les Australiens arrivent avec une ligne d\'attaquants renouvelée et un jeu ultra-rapide axé sur le franchissement. Suivi complet de la partie, analyse de la mêlée, statistiques du jeu au pied et réactions à chaud en bord de terrain à la mi-temps et après le coup de sifflet final.'
-                },
-                {
-                    id: 2,
-                    channel: 'France 2',
-                    lang: 'fr',
-                    color: 'bg-blue-600 text-white',
-                    time: '21:10',
-                    duration: '1h 30m',
-                    title: 'Astrid et Raphaëlle (S6E01 Inédit)',
-                    genre: 'Série Policière',
-                    director: 'Julien Zidi',
-                    year: '2026 (France)',
-                    rating: 'Tous publics',
-                    cast: 'Sara Mortensen (Astrid), Lola Dewaere (Raphaëlle), Jean-Louis Garçon, Benoît Michel',
-                    desc: 'INTRIGUE DÉTAILLÉE DU PREMIER ÉPISODE DE LA SAISON 6 :\nLe commandant Raphaëlle Coste est appelée sur la scène de crime du célèbre antiquaire parisien Édouard Lemaître, découvert assassiné dans son bureau verrouillé de l\'intérieur du Carré Rive Gauche, une dague Renaissance plantée dans le cœur.\n\nL\'ENQUÊTE ANATOMIQUE ET SYMBOLIQUE :\nAppelée en renfort pour examiner l\'inventaire de la victime, la documentaliste autiste Astrid Nielsen découvre que la dague fait partie d\'un lot de pièces d\'orfèvrerie volées sous l\'Occupation. Astrid repère un symbole alchimique gravé sous le pommeau qui mène l\'équipe sur la piste d\'un réseau d\'escrocs spécialisé dans la falsification de certificats d\'authenticité d\'œuvres d\'art du XVIe siècle. Entre tensions familiales chez les héritiers de l\'antiquaire et faux-semblants au sein du marché de l\'art, Astrid et Raphaëlle doivent dénouer une vengeance préparée depuis plusieurs décennies.'
-                },
-                {
-                    id: 3,
-                    channel: 'France 3',
-                    lang: 'fr',
-                    color: 'bg-blue-500 text-white',
-                    time: '21:10',
-                    duration: '2h 00m',
-                    title: 'La télé sans filtre, 30 ans d\'impertinence',
-                    genre: 'Documentaire / Culture',
-                    director: 'Guillaume Perez',
-                    year: '2026 (France)',
-                    rating: 'Tous publics',
-                    cast: 'Témoignages de Thierry Ardisson, Marc-Olivier Fogiel, Laurent Ruquier, Léa Salamé, Mireille Dumas',
-                    desc: 'DÉCOUPAGE CHRONOLOGIQUE DU DOCUMENTAIRE :\nCe grand documentaire rétrospectif s\'immerge dans l\'âge d\'or des talk-shows et émissions de débat sans concession des années 1990 jusqu\'aux années 2020.\n\nLES MOMENTS FORTS EXAMINÉS :\n1. L\'ère des plateaux provocateurs (1995-2005) : Retour sur la mécanique des émissions comme "Tout le monde en parle" ou "On ne peut pas plaire à tout le monde", avec des séquences d\'archives rares sur les clashs historiques entre artistes, hommes politiques et animateurs.\n2. L\'évolution du droit de réponse et de la régulation : Analyse du passage du direct intégral au différé recadré, ainsi que l\'influence grandissante des réseaux sociaux sur la prise de parole des invités.\n3. Témoignages exclusifs : Les producteurs et présentateurs de l\'époque racontent comment les coulisses étaient préparées et comment certains imprévus en direct ont définitivement marqué l\'histoire des médias français.'
-                },
-                {
-                    id: 4,
-                    channel: 'France 4',
-                    lang: 'fr',
-                    color: 'bg-purple-600 text-white',
-                    time: '21:00',
-                    duration: '1h 45m',
-                    title: 'Culturebox L\'Expo Live : La scène Indie Pop',
-                    genre: 'Spectacle / Musique',
-                    director: 'David Montagne',
-                    year: '2026 (France)',
-                    rating: 'Tous publics',
-                    cast: 'Zaho de Sagazan, Clara Ysé, Feu! Chatterton (Session acoustique)',
-                    desc: 'PROGRAMME MUSICAL COMPLET :\nCaptation concert privée réalisée aux Studios de la Plaine Saint-Denis sous la direction artistique du collectif Culturebox.\n\nDÉROULÉ DE LA SOIRÉE :\n1. Première partie (21h00 - 21h35) : Prestation envoûtante de Clara Ysé accompagnée d\'un quatuor à cordes, interprétant les titres de son nouvel album.\n2. Deuxième partie (21h35 - 22h15) : Set électronique et voix captivant de Zaho de Sagazan, revisité dans des arrangements orchestraux inédits.\n3. Clôture (22h15 - 22h45) : Jam session finale réunissant les membres du groupe Feu! Chatterton et les invités pour une reprise commune de standards de la chanson française.'
-                },
-                {
-                    id: 5,
-                    channel: 'France 5',
-                    lang: 'fr',
-                    color: 'bg-emerald-600 text-white',
-                    time: '21:05',
-                    duration: '1h 30m',
-                    title: 'Les trésors du patrimoine : Les châteaux oubliés',
-                    genre: 'Documentaire Découverte',
-                    director: 'Mathieu Schwartz',
-                    year: '2026 (France)',
-                    rating: 'Tous publics',
-                    cast: 'Présenté par Stéphane Bern, avec les archéologues de l\'INRAP et historiens du Moyen Âge',
-                    desc: 'SITES EXPLORÉS DANS CE NUMÉRO :\nUn voyage architectural à la découverte d\'édifices français majeurs méconnus du grand public et menacés par l\'usure du temps.\n\nDÉTAILS DES ENQUÊTES ARCHITECTURALES :\n- Le Château de Coucy (Aisne) : Modélisation 3D et reconstitution historique de ce qui fut le plus grand donjon de la chrétienté avant sa destruction partielle en 1917.\n- La Forteresse de Bonaguil (Lot-et-Garonne) : Immersion dans le dernier des châteaux forts, joyau de l\'architecture militaire médiévale avec son système complexe de barbacanes et de casemates.\n- Les chantiers de sauvegarde participatifs : Zoom sur les associations de passionnés et les tailleurs de pierre qui restaurent ces vestiges au quotidien grâce au Loto du Patrimoine.'
-                },
-                {
-                    id: 6,
-                    channel: 'M6',
-                    lang: 'fr',
-                    color: 'bg-teal-600 text-white',
-                    time: '21:10',
-                    duration: '1h 50m',
-                    title: 'Un Noël en famille (Comédie de Noël)',
-                    genre: 'Téléfilm Comédie',
-                    director: 'Michael Scott',
-                    year: '2023 (Canada)',
-                    rating: 'Tous publics',
-                    cast: 'Erin Krakow (Samantha), Robert Buckley (David), Alan Thicke',
-                    desc: 'SYNOPSIS DÉTAILLÉ DU TÉLÉFILM :\nSamantha, organisatrice d\'événements perfectionniste à Chicago, s\'apprête à passer des fêtes de fin d\'année paisibles dans un chalet haut de gamme des montagnes Rocheuses.\n\nL\'INTRIGUE ET LES PÉRIPÉTIES :\nEn raison d\'une erreur de surréservation du propriétaire du domaine, Samantha et sa famille tirée à quatre épingles doivent partager le grand chalet avec la famille Miller, un clan joyeux, bruyant et adepte du camping sauvage.\n\nAlors que Samantha tente de maintenir l\'ordre et d\'imposer son planning de vacances rigide, David, le fils aîné des Miller, la défie de lâcher prise et de participer à leur concours annuel de sculptures sur neige et de batailles de boules de neige. Au fil des quiproquos et des accidents culinaires nocturnes, des sentiments inattendus naissent entre Samantha et David.'
-                },
-                {
-                    id: 7,
-                    channel: 'Arte',
-                    lang: 'fr',
-                    color: 'bg-orange-600 text-white',
-                    time: '20:55',
-                    duration: '1h 35m',
-                    title: 'L\'Histoire secrète des cartes maritimes',
-                    genre: 'Documentaire Historique',
-                    director: 'Florian Huber',
-                    year: '2026 (France/Allemagne)',
-                    rating: 'Tous publics',
-                    cast: 'Cartographes de la Bibliothèque Nationale de France, Chercheurs de la British Library',
-                    desc: 'ANALYSE HISTORIQUE ET SCIENTIFIQUE :\nCe documentaire en deux parties explore l\'art et le pouvoir de la cartographie marine depuis les Portulans du XIVe siècle jusqu\'aux premières représentations du Nouveau Monde.\n\nDOSSIERS ET DOCUMENTS EXAMINÉS :\n1. L\'Atlas Catalan de 1375 : Décryptage des détails iconographiques représentant les routes de la soie et le royaume de Mansa Moussa.\n2. Le secret d\'État des cartes espagnoles et portugaises : Comment la "Padrón Real" (carte mère officielle gardée sous clef à Séville) était protégée pour préserver le monopole des routes des épices.\n3. L\'utilisation des monstres marins et terres inconnues : Explication scientifique sur la présence de créatures mythologiques destinées à décourager les marins concurrents d\'explorer certaines zones maritimes.'
-                },
-                {
-                    id: 8,
-                    channel: 'ARD (Das Erste)',
-                    lang: 'de',
-                    color: 'bg-blue-700 text-white',
-                    time: '20:15',
-                    duration: '1h 30m',
-                    title: 'Praxis mit Meerblick: Schiffbruch',
-                    genre: 'Drama / Spielfilm',
-                    director: 'Jan Ruzicka',
-                    year: '2026 (Deutschland)',
-                    rating: 'Freigegeben',
-                    cast: 'Tanja Wedhorn (Nora Kaminski), Benjamin Hallmann, Patrick Heyn, Anne Werner',
-                    desc: 'AUSFÜHRLICHE HANDLUNG DES NEUEN SERIENFILMS:\nNora Kaminski, die engagierte Ärztin ohne Doktortitel auf Rügen, steht vor einer extremen Doppelbelastung.\n\nDER MEDIZINISCHE UND PERSÖNLICHE FALL:\nEin schwerer Bootsunfall vor der Küste von Sassnitz fordert das gesamte medizinische Team der Praxis. Unter den Verunglückten befindet sich ein bekannter Rügener Fischer, dessen mysteriöse Lähmungserscheinungen nicht allein durch das Unterkühlungssyndrom erklärt werden können. Nora vermutet eine seltene neurodegenerative Vorerkrankung und kämpft gegen den Widerstand des Krankenhaus-Chefarztes Dr. Heckmann um die richtige Diagnose.\n\nGleichzeitig taucht überraschend Noras Ex-Mann in der Praxis auf und bittet um Hilfe bei einem rechtlichen Konflikt, was Noras mühsam aufgebaute private Balance mit Peer gehörig ins Wanken bringt.'
-                },
-                {
-                    id: 9,
-                    channel: 'ZDF',
-                    lang: 'de',
-                    color: 'bg-amber-600 text-white',
-                    time: '20:15',
-                    duration: '1h 00m',
-                    title: 'Der Staatsanwalt: Ein gutes Ende',
-                    genre: 'Kriminalserie',
-                    director: 'Johannes Grieser',
-                    year: '2026 (Deutschland)',
-                    rating: 'Ab 12 Jahren',
-                    cast: 'Rainer Hunold (Bernd Reuther), Anika Baumann (Julia Schäfer), Jannik Schümann',
-                    desc: 'DETAILLIERTE ERMITTLUNGSSCHRITTE:\nOberstaatsanwalt Bernd Reuther wird an den Wiesbadener Yachthafen gerufen. Der umstrittene Immobilienentwickler Carsten Veith wurde tot in seiner eigenen Luxusyacht aufgefunden – erschlagen mit einer schweren Bronzestatue.\n\nDIE VERDÄCHTIGEN UND DAS MOTIV:\nReuther und Hauptkommissarin Julia Schäfer decken schnell auf, dass Veith kurz vor der Unterzeichnung eines Milliarden-Bauprojekts im Rheingau stand, das historische Weinberge zerstört hätte. Unter den Verdächtigen befinden sich der Anführer einer örtlichen Bürgerinitiative, Veiths verschuldeter Geschäftspartner sowie dessen Ehefrau, die ein geheimes Treffen kurz vor dem Mord abstreitet. Durch akribische Auswertung von Finanzprotokollen und Spurensicherung auf der Yacht deckt Reuther eine Erpressungsaffäre auf.'
-                },
-                {
-                    id: 10,
-                    channel: 'SWR HD',
-                    lang: 'de',
-                    color: 'bg-indigo-700 text-white',
-                    time: '20:15',
-                    duration: '45 min',
-                    title: 'Handwerkskunst! Wie man ein Holzhaus baut',
-                    genre: 'Dokumentation',
-                    director: 'SWR Redaktion Handwerk & Kultur',
-                    year: '2026 (Deutschland)',
-                    rating: 'Freigegeben',
-                    cast: 'Zimmermannsmeister Thomas Haas und sein Team im Schwarzwald',
-                    desc: 'SCHRITT-FÜR-SCHRITT HANDWERKSDOKUMENTATION:\nDie SWR-Dokumentationsreihe "Handwerkskunst!" begleitet den kompletten Bau eines ökologischen Massivholzhauses im Hochschwarzwald – ohne den Einsatz von Leim oder chemischen Baustoffen.\n\nEINBLICK IN DIE TECHNIKEN:\n1. Holzauswahl und Mondphasen-Fällung: Erklärung der traditionellen Auswahl von Fichten- und Tannenhölzern aus regionalen Wäldern.\n2. Die Holzverbindungen: Begleitung der Zimmermänner bei der Anfertigung klassischer Schwalbenschwanzzinken und Holzschraubverbindungen mit traditionellen Handwerkzeugen.\n3. Das Aufrichten auf der Baustelle: Spektakuläre Aufnahmen vom Zusammensetzen der zentnerschweren Wandelemente innerhalb von nur zwei Tagen.'
-                },
-                {
-                    id: 11,
-                    channel: 'N-TV',
-                    lang: 'de',
-                    color: 'bg-red-800 text-white',
-                    time: '20:15',
-                    duration: '45 min',
-                    title: 'Geniale Technik: Moderne Mega-Brücken',
-                    genre: 'Technik Doku',
-                    director: 'N-TV Wissenschaft',
-                    year: '2026 (Deutschland)',
-                    rating: 'Freigegeben',
-                    cast: 'Internationale Brückenbau-Ingenieure und Statiker',
-                    desc: 'INGENIEURSTECHNISCHE ANALYSE:\nDiese Dokumentation porträtiert die kühnsten Brückenbauprojekte der Gegenwart und erklärt die physikalischen Prinzipien hinter ihren extremen Spannweiten.\n\nBEHANDELTE BAUWERKE UND PHYSIK:\n- Die Çanakkale-1915-Brücke (Türkei): Analyse der längsten Hängebrücke der Welt mit einer Hauptspannweite von 2.023 Metern über die Dardanellen und ihrer aeroelastischen Windstabilität.\n- Die Millau-Viadukt-Instandhaltung (Frankreich): Einblick in die Hochsensortechnik, die Schwingungen und Dehnungen der Pfeiler in 340 Metern Höhe rund um die Uhr überwacht.\n- Schutz vor Erdbeben: Wie Schwingungsdämpfer und hydraulische Lager Brückenstrukturen bei schweren Erschütterungen vor dem Einsturz bewahren.'
-                }
-            ];
-        }
 
         // SWITCH TAB HANDLER
         function switchTab(tabId) {
@@ -522,118 +426,6 @@
                 btn.classList.remove('text-slate-400');
                 btn.classList.add('text-indigo-400');
             });
-        }
-
-        // FILTER TV
-        function filterTV(filter) {
-            currentTVFilter = filter;
-            ['all', 'fr', 'de'].forEach(f => {
-                const btn = document.getElementById(`tv-filter-${f}`);
-                if(f === filter) {
-                    btn.className = 'py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow';
-                } else {
-                    btn.className = 'py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white';
-                }
-            });
-            renderTVList();
-        }
-
-        // RENDER TV GRID (CONDENSED LAYOUT WITH HEADER BUTTON & DURATION)
-        function renderTVList() {
-            const grid = document.getElementById('tv-grid');
-            const data = getDynamicTVData();
-            const filtered = data.filter(item => currentTVFilter === 'all' || item.lang === currentTVFilter);
-
-            grid.innerHTML = filtered.map(item => `
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-3 hover:border-slate-700 transition-all shadow-sm space-y-1.5">
-                    <!-- TOP LINE: CHANNEL | DURATION | DETAILS BUTTON | TIME -->
-                    <div class="flex items-center justify-between gap-1.5">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${item.color}">${item.channel}</span>
-                            <span class="text-[10px] text-slate-400 font-medium shrink-0"><i class="fa-regular fa-clock text-[9px] mr-0.5"></i>${item.duration}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="openTVModal(${item.id})" class="px-2 py-0.5 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white rounded-lg text-[10px] font-semibold border border-indigo-500/30 transition-all flex items-center gap-1">
-                                Détails <i class="fa-solid fa-chevron-right text-[8px]"></i>
-                            </button>
-                            <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">${item.time}</span>
-                        </div>
-                    </div>
-                    <!-- TITLE & GENRE IN CONDENSED ROW -->
-                    <div class="flex items-baseline justify-between gap-2 pt-0.5">
-                        <h3 class="font-bold text-xs text-white truncate flex-1">${item.title}</h3>
-                        <span class="text-[10px] text-slate-400 font-medium shrink-0">${item.genre}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // MODAL TV HANDLERS
-        function openTVModal(id) {
-            const item = getDynamicTVData().find(x => x.id === id);
-            if (!item) return;
-
-            const badge = document.getElementById('modal-channel-badge');
-            badge.innerText = item.channel;
-            badge.className = `px-2.5 py-0.5 rounded-lg text-xs font-bold ${item.color}`;
-
-            document.getElementById('modal-time').innerText = item.time;
-            document.getElementById('modal-duration').innerText = `• ${item.duration}`;
-            document.getElementById('modal-title').innerText = item.title;
-            document.getElementById('modal-genre').innerText = item.genre;
-            document.getElementById('modal-director').innerHTML = `<span class="font-semibold text-slate-400">Réalisateur :</span> ${item.director}`;
-            document.getElementById('modal-cast').innerHTML = `<span class="font-semibold text-slate-400">Casting :</span> ${item.cast}`;
-            document.getElementById('modal-year').innerText = `Année : ${item.year}`;
-            document.getElementById('modal-rating').innerText = `Public : ${item.rating}`;
-            document.getElementById('modal-desc').innerText = item.desc;
-
-            document.getElementById('tv-modal').classList.remove('hidden');
-        }
-
-        function closeTVModal() {
-            document.getElementById('tv-modal').classList.add('hidden');
-        }
-
-        // RENDER FOOTBALL
-        function renderFootballList() {
-            const list = document.getElementById('foot-list');
-            const data = getRealFootballData();
-            list.innerHTML = data.map(item => `
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-3.5 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-300">${item.league}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold border ${item.badge}">${item.status}</span>
-                    </div>
-                    <div class="flex items-center justify-between text-xs font-bold text-white py-1">
-                        <span>${item.home}</span>
-                        <span class="text-slate-500 font-normal">vs</span>
-                        <span>${item.away}</span>
-                    </div>
-                    <div class="text-[10px] text-indigo-400 font-medium text-right flex items-center justify-end gap-1">
-                        <i class="fa-solid fa-tv text-[9px]"></i> ${item.tv}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // RENDER TENNIS
-        function renderTennisList() {
-            const list = document.getElementById('tennis-list');
-            const data = getRealTennisData();
-            list.innerHTML = data.map(item => `
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-3.5 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-amber-400">${item.tournament}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${item.status}</span>
-                    </div>
-                    <div class="text-xs font-bold text-white">${item.match}</div>
-                    <div class="text-[11px] font-mono text-indigo-300 bg-slate-950 p-2 rounded-xl border border-slate-800/80">${item.score}</div>
-                    <div class="text-[10px] text-slate-400 flex items-center justify-between">
-                        <span>Étape : ${item.stage}</span>
-                        <span class="text-indigo-400 font-medium"><i class="fa-solid fa-tv text-[9px] mr-1"></i>${item.tv}</span>
-                    </div>
-                </div>
-            `).join('');
         }
 
         // FETCH WEATHER DATA
@@ -687,7 +479,7 @@
                     isRadioPlaying = true;
                     icon.className = 'fa-solid fa-pause';
                     btn.className = 'w-11 h-11 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white flex items-center justify-center text-base shadow-md transition-all shrink-0';
-                    status.innerText = '▶ Difussion en direct...';
+                    status.innerText = '▶ Diffusion en direct...';
                 }).catch(() => {
                     status.innerText = 'Erreur de flux audio';
                 });
@@ -710,7 +502,7 @@
 
             if (isRadioPlaying) {
                 radioAudio.play();
-                document.getElementById('radio-status').innerText = '▶ Difussion en direct...';
+                document.getElementById('radio-status').innerText = '▶ Diffusion en direct...';
             }
         }
 
@@ -756,9 +548,6 @@
             const syncIcon = document.getElementById('sync-icon');
             syncIcon.classList.add('fa-spin');
 
-            renderTVList();
-            renderFootballList();
-            renderTennisList();
             fetchLiveWeather();
             updateClock();
 
@@ -775,3 +564,4 @@
     </script>
 </body>
 </html>
+```
